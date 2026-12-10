@@ -703,25 +703,30 @@
       <div class="inquiry-card">
         <h3>Tell me about the problem</h3>
         <p>Share a few details and I'll follow up about how I might help.</p>
-        <form class="inquiry-form" id="inquiry-form">
+        <form class="inquiry-form" id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="8a685ab5-66d4-451f-b127-06c8a1d9a715">
+          <input type="hidden" name="subject" value="New website inquiry">
           <label for="inquiry-name">Your name <span>(required)</span>
             <input id="inquiry-name" name="name" autocomplete="name" required>
           </label>
           <label for="inquiry-business">Business name and city <span>(optional)</span>
             <input id="inquiry-business" name="business" autocomplete="organization">
           </label>
-          <label for="inquiry-contact">Best way to reach you <span>(required)</span>
-            <input id="inquiry-contact" name="contact" placeholder="Email address or phone number" required>
+          <label for="inquiry-email">Email address <span>(required)</span>
+            <input id="inquiry-email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <label for="inquiry-phone">Phone number <span>(optional)</span>
+            <input id="inquiry-phone" name="phone" type="tel" autocomplete="tel">
           </label>
           <label for="inquiry-problem">What can I help with? <span>(required)</span>
-            <textarea id="inquiry-problem" name="problem" placeholder="Tell me what is happening and, if relevant, how urgent it is." required></textarea>
+            <textarea id="inquiry-problem" name="message" placeholder="Tell me what is happening and, if relevant, how urgent it is." required></textarea>
           </label>
           <p class="form-note">Please don't include passwords, financial details, or sensitive personal information.</p>
-          <button class="btn" type="submit">Prepare email</button>
-          <p class="form-note">This opens your email app with your message. You'll review and send it there.</p>
+          <button class="btn" type="submit">Send inquiry</button>
+          <p class="form-note">Your message is sent securely through Web3Forms. You can also contact me by email or phone.</p>
         </form>
         <div class="inquiry-alternative">
-          <p>Don't have an email app set up?</p>
+          <p>Prefer a different way to get in touch?</p>
           <a class="inquiry-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfOHoLBPgr9R0xkeW-x0rW-HjfgeIGFMMOhXEpOilM7oywe3A/viewform" target="_blank" rel="noopener">Send an inquiry using the online form</a>
         </div>
       </div>
@@ -753,20 +758,6 @@
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
 </script>
-<script>
-  document.getElementById('inquiry-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const body = [
-      'Name: ' + data.get('name'),
-      'Business and city: ' + (data.get('business') || 'Not provided'),
-      'Best way to reach me: ' + data.get('contact'),
-      '',
-      'What I need help with:',
-      data.get('problem')
-    ].join('\n');
-    window.location.href = 'mailto:ernesto@ernestoreyes.com?subject=' + encodeURIComponent('IT support inquiry') + '&body=' + encodeURIComponent(body);
-  });
-</script>
+
 </body>
 </html>
