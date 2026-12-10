@@ -444,12 +444,6 @@
       align-items: center;
       gap: 1rem;
     }
-    .inquiry-link {
-      color: var(--muted);
-      font-size: 0.86rem;
-      text-decoration: none;
-    }
-    .inquiry-link:hover { color: var(--amber); }
 
 
     .inquiry-form { display: grid; gap: 1rem; }
@@ -459,12 +453,9 @@
       border-radius: 5px; background: #fff; color: #172333; font: inherit;
     }
     .inquiry-form textarea { min-height: 120px; resize: vertical; }
-    .inquiry-form :focus-visible, .inquiry-link:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .inquiry-form :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
     .inquiry-form .form-note { margin: 0; font-size: .82rem; line-height: 1.5; }
     .inquiry-form .btn { cursor: pointer; border: 0; justify-self: start; }
-    .inquiry-alternative { border-top: 1px solid rgba(255,255,255,.12); margin-top: 1.5rem; padding-top: 1.25rem; }
-    .inquiry-card .inquiry-alternative p { margin: 0 0 .5rem; font-size: .86rem; }
-    .inquiry-link { color: var(--amber); text-decoration: underline; }
 
     /* ── ANIMATIONS ── */
     .fade-up {
@@ -725,10 +716,6 @@
           <button class="btn" type="submit">Send inquiry</button>
           <p class="form-note">Your message is sent securely through Web3Forms. You can also contact me by email or phone.</p>
         </form>
-        <div class="inquiry-alternative">
-          <p>Prefer a different way to get in touch?</p>
-          <a class="inquiry-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfOHoLBPgr9R0xkeW-x0rW-HjfgeIGFMMOhXEpOilM7oywe3A/viewform" target="_blank" rel="noopener">Send an inquiry using the online form</a>
-        </div>
       </div>
     </div>
   </div>
