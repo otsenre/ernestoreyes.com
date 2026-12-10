@@ -451,6 +451,21 @@
     }
     .inquiry-link:hover { color: var(--amber); }
 
+
+    .inquiry-form { display: grid; gap: 1rem; }
+    .inquiry-form label { display: grid; gap: .4rem; color: var(--cream); font-size: .88rem; font-weight: 600; }
+    .inquiry-form input, .inquiry-form textarea, .inquiry-form select {
+      width: 100%; padding: .8rem .9rem; border: 1px solid rgba(255,255,255,.24);
+      border-radius: 5px; background: #fff; color: #172333; font: inherit;
+    }
+    .inquiry-form textarea { min-height: 120px; resize: vertical; }
+    .inquiry-form :focus-visible, .inquiry-link:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .inquiry-form .form-note { margin: 0; font-size: .82rem; line-height: 1.5; }
+    .inquiry-form .btn { cursor: pointer; border: 0; justify-self: start; }
+    .inquiry-alternative { border-top: 1px solid rgba(255,255,255,.12); margin-top: 1.5rem; padding-top: 1.25rem; }
+    .inquiry-card .inquiry-alternative p { margin: 0 0 .5rem; font-size: .86rem; }
+    .inquiry-link { color: var(--amber); text-decoration: underline; }
+
     /* ── ANIMATIONS ── */
     .fade-up {
       opacity: 0;
@@ -687,18 +702,27 @@
 
       <div class="inquiry-card">
         <h3>Tell me about the problem</h3>
-        <p>
-          Email me directly or use the short inquiry form. Tell me what is happening and I will follow up about whether I can help and what a first step might look like.
-        </p>
-        <ul class="inquiry-list">
-          <li>Business name and city</li>
-          <li>What is broken, slow, confusing, or due for setup</li>
-          <li>How urgent it is</li>
-          <li>Best way and time to reply</li>
-        </ul>
-        <div class="inquiry-actions">
-          <a class="btn" href="mailto:ernesto@ernestoreyes.com?subject=IT%20support%20inquiry&amp;body=Business%20name%3A%0ACity%3A%0AWhat%20do%20you%20need%20help%20with%3A%0AHow%20urgent%20is%20it%3A%0ABest%20way%20and%20time%20to%20reply%3A%0A">Email Ernesto</a>
-          <a class="inquiry-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfOHoLBPgr9R0xkeW-x0rW-HjfgeIGFMMOhXEpOilM7oywe3A/viewform" target="_blank" rel="noopener">Use the inquiry form</a>
+        <p>Share a few details and I'll follow up about how I might help.</p>
+        <form class="inquiry-form" id="inquiry-form">
+          <label for="inquiry-name">Your name <span>(required)</span>
+            <input id="inquiry-name" name="name" autocomplete="name" required>
+          </label>
+          <label for="inquiry-business">Business name and city <span>(optional)</span>
+            <input id="inquiry-business" name="business" autocomplete="organization">
+          </label>
+          <label for="inquiry-contact">Best way to reach you <span>(required)</span>
+            <input id="inquiry-contact" name="contact" placeholder="Email address or phone number" required>
+          </label>
+          <label for="inquiry-problem">What can I help with? <span>(required)</span>
+            <textarea id="inquiry-problem" name="problem" placeholder="Tell me what is happening and, if relevant, how urgent it is." required></textarea>
+          </label>
+          <p class="form-note">Please don't include passwords, financial details, or sensitive personal information.</p>
+          <button class="btn" type="submit">Prepare email</button>
+          <p class="form-note">This opens your email app with your message. You'll review and send it there.</p>
+        </form>
+        <div class="inquiry-alternative">
+          <p>Don't have an email app set up?</p>
+          <a class="inquiry-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfOHoLBPgr9R0xkeW-x0rW-HjfgeIGFMMOhXEpOilM7oywe3A/viewform" target="_blank" rel="noopener">Send an inquiry using the online form</a>
         </div>
       </div>
     </div>
@@ -728,6 +752,21 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
+</script>
+<script>
+  document.getElementById('inquiry-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const body = [
+      'Name: ' + data.get('name'),
+      'Business and city: ' + (data.get('business') || 'Not provided'),
+      'Best way to reach me: ' + data.get('contact'),
+      '',
+      'What I need help with:',
+      data.get('problem')
+    ].join('\n');
+    window.location.href = 'mailto:ernesto@ernestoreyes.com?subject=' + encodeURIComponent('IT support inquiry') + '&body=' + encodeURIComponent(body);
+  });
 </script>
 </body>
 </html>
